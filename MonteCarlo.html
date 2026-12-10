@@ -479,6 +479,12 @@ A = \langle a \rangle_f = \int f(\textbf x) \, a(\textbf{x}) \, \mathrm{d} \text
 f(\textbf x) = \frac{1}{\mathcal Z} \mathcal{F}(\mathcal{H} (\textbf{x}))
 \]</div>
 <p>is a positive, normalized phase space probability density. From now, we will consider the canonical ensemble, for which <span class="math notranslate nohighlight">\(\mathcal{F}(\mathcal{H} (\textbf{x})) = e^{-\beta \mathcal H (\textbf x)}\)</span>.</p>
+<p>Writing <span class="math notranslate nohighlight">\(\mathcal Z\)</span> explicitly,</p>
+<div class="math notranslate nohighlight">
+\[
+A = \frac{\int e^{-\beta \mathcal H (\textbf x)}\, a(\textbf{x}) \, \mathrm{d}\textbf{x}}{\int e^{-\beta \mathcal H (\textbf x)} \, \mathrm{d}\textbf{x}},
+\]</div>
+<p>so evaluating an expectation value requires computing two high-dimensional integrals, one in the numerator and one in the denominator. Below, we first learn how to evaluate such integrals numerically.</p>
 <p>How could we evaluate these expectation values in practice? One way is to sample <span class="math notranslate nohighlight">\(a(\textbf{x}_j)\)</span> on a multi-dimensional grid, multiplying each one of the samples by its probability and doing the integration by quadrature,</p>
 <div class="math notranslate nohighlight" id="equation-quad">
 <span class="eqno">(61)<a class="headerlink" href="#equation-quad" title="Permalink to this equation">#</a></span>\[
