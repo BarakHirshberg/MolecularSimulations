@@ -444,8 +444,8 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluation-of-high-dimensional-integrals">Evaluation of high-dimensional integrals</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uniform-random-sampling">Uniform random sampling</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-central-limit-theorem">The Central Limit Theorem</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importance-sampling">Importance Sampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-central-limit-theorem">The Central Limit Theorem</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metropolis-monte-carlo-and-detailed-balance">Metropolis Monte Carlo and detailed balance</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mc-moves-and-acceptance-ratio">MC moves and acceptance ratio</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demo-sampling-1d-arbitrary-distributions">Demo - sampling 1D arbitrary distributions</a></li>
@@ -666,8 +666,8 @@ neval = 1839958790
 </div>
 </div>
 </section>
-<section id="the-central-limit-theorem">
-<h2>The Central Limit Theorem<a class="headerlink" href="#the-central-limit-theorem" title="Permalink to this heading">#</a></h2>
+<section id="importance-sampling">
+<h2>Importance Sampling<a class="headerlink" href="#importance-sampling" title="Permalink to this heading">#</a></h2>
 <p>We have just established that random (uniform) sampling could be very helpful for evaluating multi-dimensional integrals, in comparison to numerical quadrature. But there are situations in which uniform sampling could be highly wasteful too. For example, when <span class="math notranslate nohighlight">\(f(\textbf x)\)</span> is localized in a small volume in the <span class="math notranslate nohighlight">\(3N\)</span> dimensional space. In that case, many of our uniform samples will not be counted when evaluating the integral.</p>
 <p>Note that this is the case also for the example of the n-ball above. Both the volume of the n-ball and that of the cube we sample from scale like <span class="math notranslate nohighlight">\(\sim R^d\)</span>, where <span class="math notranslate nohighlight">\(d\)</span> is the number of spatial dimensions, so the fraction of samples inside the ball does not depend on <span class="math notranslate nohighlight">\(R\)</span>. However, it strongly depends on <span class="math notranslate nohighlight">\(d\)</span>: in the first orthant, it is <span class="math notranslate nohighlight">\(\frac{\pi^{d/2}}{\Gamma(d/2+1)\,2^d}\)</span>, which is <span class="math notranslate nohighlight">\(0.79\)</span> for <span class="math notranslate nohighlight">\(d=2\)</span> and <span class="math notranslate nohighlight">\(0.52\)</span> for <span class="math notranslate nohighlight">\(d=3\)</span>, as we found above.</p>
 <!-- Active learning on the n-ball fraction in high dimensions, commented out pending review.
@@ -688,27 +688,9 @@ Hint: What is the average value of $x_1^2 + \dots + x_d^2$ for a point sampled u
 In high dimensions, almost all uniform samples fall outside the ball. Each coordinate contributes on average $\langle x_i^2 \rangle = R^2/3$, so a typical sample lies at a squared distance of $d R^2/3$ from the origin, which is larger than $R^2$ already for $d > 3$. In other words, most of the volume of a high-dimensional cube is in its corners.
 ```
 -->
-<p>For the problematic, localized case, can we do better than uniform sampling? Yes! If we know how to generate samples that are already distributed according to <span class="math notranslate nohighlight">\(f(\textbf x)\)</span>.</p>
-<p>At this point, we will <em>assume</em> that we have an algorithm for obtaining a set of <span class="math notranslate nohighlight">\(M\)</span> <strong>independent</strong> samples (configurations of the system) <span class="math notranslate nohighlight">\(\textbf x_1 ,..., \textbf x_M\)</span> that are all <strong>identically distributed</strong> according to <span class="math notranslate nohighlight">\(f(\textbf x)\)</span> with some mean <span class="math notranslate nohighlight">\(\langle a \rangle_f\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2 = \langle a^2 \rangle_f - \langle a \rangle_f^2\)</span>. This is by no means a trivial task. It is straightforward only for simple distributions and the form of Monte Carlo that we will study next was designed to address exactly this problem. But, for now, we will simply assume such an algorithm exists. If that is the case, we can then evaluate <span class="math notranslate nohighlight">\(a(\textbf{x}_j)\)</span> for each sample.</p>
-<p>The central limit theorem (CLT) ensures that if we consider the simple arithmetic mean of the samples as a random variable,</p>
-<div class="math notranslate nohighlight" id="equation-mean">
-<span class="eqno">(65)<a class="headerlink" href="#equation-mean" title="Permalink to this equation">#</a></span>\[
-A_M = \frac{1}{M} \sum_{j=1}^{M} a(\textbf{x}_j).
-\]</div>
-<p>It will be normally distributed with the same mean <span class="math notranslate nohighlight">\( \langle a \rangle_f \)</span> as the samples <span class="math notranslate nohighlight">\( \textbf{x}_j \)</span> and a variance</p>
-<div class="math notranslate nohighlight">
-\[
-\sigma^2_M = \frac{\sigma^2}{M}
-\]</div>
-<p>In other words, the CLT guarantees that the arithmetic mean of the samples converges to the ensemble average of <span class="math notranslate nohighlight">\(A\)</span> in the limit <span class="math notranslate nohighlight">\(M \to \infty\)</span>, because its variance from the mean decays like <span class="math notranslate nohighlight">\(M^{-1}\)</span>. Note that the CLT does not assume a specific form of the distribution <span class="math notranslate nohighlight">\(f(\textbf{x})\)</span>. This is very powerful, it means that even when our sampling algorithm (dynamic or not) provides samples from a nonuniform distribution, the arithmetic mean will still converge to the true expectation value. An important outcome is that we can use the simple arithmetic mean of the samples to calculate expectation values for the canonical ensemble, just like in the NVE ensemble, as long as we can generate samples from the desired distribution.</p>
-<p>However, that is exactly where things get tricky! We know how to generate random samples only from relatively simple probability distributions (Gaussian, uniform, exponential, see others <a class="reference external" href="https://numpy.org/doc/1.16/reference/routines.random.html">here</a>).</p>
-<p>There are two solutions to this problem: 1) Use a different distribution, <span class="math notranslate nohighlight">\(h(\textbf x)\)</span>, that is simple enough to be sampled directly and resembles <span class="math notranslate nohighlight">\(f(\textbf x)\)</span> better than a uniform distribution. 2) Generate samples consecutively (and not altogether at random as we did above) in a process that is sure to converge to the distribution <span class="math notranslate nohighlight">\(f(\textbf x)\)</span>. The first solution is called <strong>importance sampling</strong>, which we describe first. The second solution, called the <strong>Metropolis Monte Carlo</strong> or <strong>Markov Chain Monte Carlo</strong>, will be discussed in the next section.</p>
-</section>
-<section id="importance-sampling">
-<h2>Importance Sampling<a class="headerlink" href="#importance-sampling" title="Permalink to this heading">#</a></h2>
-<p>We can use the CLT even if we do not know how to sample from <span class="math notranslate nohighlight">\(f(\textbf x)\)</span> directly, but know how to sample a different distribution, <span class="math notranslate nohighlight">\(h(\textbf x)\)</span>, that has much more substantial overlap with <span class="math notranslate nohighlight">\(f(\textbf x)\)</span> than the uniform distribution. Since <span class="math notranslate nohighlight">\(h(\textbf x)\)</span> is a positive, normalized probability density, we rewrite Equation <a class="reference internal" href="#equation-expval">(60)</a> as</p>
+<p>For the problematic, localized case, can we do better than uniform sampling? Yes, if we know how to sample a different distribution, <span class="math notranslate nohighlight">\(h(\textbf x)\)</span>, that has much more substantial overlap with <span class="math notranslate nohighlight">\(f(\textbf x)\)</span> than the uniform distribution. Since <span class="math notranslate nohighlight">\(h(\textbf x)\)</span> is a positive, normalized probability density, we rewrite Equation <a class="reference internal" href="#equation-expval">(60)</a> as</p>
 <div class="math notranslate nohighlight" id="equation-reweight">
-<span class="eqno">(66)<a class="headerlink" href="#equation-reweight" title="Permalink to this equation">#</a></span>\[
+<span class="eqno">(65)<a class="headerlink" href="#equation-reweight" title="Permalink to this equation">#</a></span>\[
 A = \langle a \rangle_f = \int h(\textbf x) \, \frac{f(\textbf x)}{h(\textbf x)} \, a(\textbf{x}) \, \mathrm{d} \textbf{x} = \langle a(\textbf x) w (\textbf x) \rangle_h,
 \]</div>
 <p>where <span class="math notranslate nohighlight">\(w(\textbf x) = f(\textbf x) / h(\textbf x)\)</span> is the weight we need associate with every configuration sampled from <span class="math notranslate nohighlight">\(h(\textbf x)\)</span> to obtain the expectation value we are really interested in, Equation <a class="reference internal" href="#equation-expval">(60)</a>. As a result, this procedure is also often called <strong>reweighting</strong>.</p>
@@ -771,7 +753,7 @@ KL divergence uniform = 0.04066035463834992
 </div>
 <p>How do we sample from <span class="math notranslate nohighlight">\(h(x)\)</span>? If we have <span class="math notranslate nohighlight">\(\xi\)</span>, which is sampled from a uniform distribution between <span class="math notranslate nohighlight">\([0,1]\)</span>, other distributions <span class="math notranslate nohighlight">\(h(x)\)</span> in the same range can be obtained <em>if</em> we can solve the inverse equation</p>
 <div class="math notranslate nohighlight" id="equation-inverse">
-<span class="eqno">(67)<a class="headerlink" href="#equation-inverse" title="Permalink to this equation">#</a></span>\[\int_0^x h(x') \, \mathrm{d} x' = \xi.\]</div>
+<span class="eqno">(66)<a class="headerlink" href="#equation-inverse" title="Permalink to this equation">#</a></span>\[\int_0^x h(x') \, \mathrm{d} x' = \xi.\]</div>
 <p>The solution <span class="math notranslate nohighlight">\(x\)</span> will be then distributed according to <span class="math notranslate nohighlight">\(h(x)\)</span>. We see below that for a simple linear distribution this becomes a second-order root search problem. For more complicated distributions, the resulting equations are too difficult to solve.</p>
 <div class="tip admonition">
 <p class="admonition-title">Active learning</p>
@@ -860,6 +842,59 @@ expected = 0.632120558829
 </div>
 </div>
 <p>Finally, we note that importance sampling is useful not only when we do not know how to sample <span class="math notranslate nohighlight">\(f(\textbf x)\)</span>. For example, when <span class="math notranslate nohighlight">\(a(\textbf x)\)</span> is highly oscillatory, with both negative and positive contributions, such that its expectation value results from the near-cancellation of the positive and negative terms. We do not go into detail here, but a judicious choice of <span class="math notranslate nohighlight">\(h(\textbf x)\)</span> could significantly improve convergence in such difficult cases.</p>
+</section>
+<section id="the-central-limit-theorem">
+<h2>The Central Limit Theorem<a class="headerlink" href="#the-central-limit-theorem" title="Permalink to this heading">#</a></h2>
+<p>In both examples above we estimated the integral by the arithmetic mean of independent samples, and its error from the spread between realizations. Why does this work, whatever the distribution we sample from?</p>
+<p>At this point, we will <em>assume</em> that we have an algorithm for obtaining a set of <span class="math notranslate nohighlight">\(M\)</span> <strong>independent</strong> samples (configurations of the system) <span class="math notranslate nohighlight">\(\textbf x_1 ,..., \textbf x_M\)</span> that are all <strong>identically distributed</strong> according to <span class="math notranslate nohighlight">\(f(\textbf x)\)</span> with some mean <span class="math notranslate nohighlight">\(\langle a \rangle_f\)</span> and variance <span class="math notranslate nohighlight">\(\sigma^2 = \langle a^2 \rangle_f - \langle a \rangle_f^2\)</span>. This is by no means a trivial task. It is straightforward only for simple distributions and the form of Monte Carlo that we will study next was designed to address exactly this problem. But, for now, we will simply assume such an algorithm exists. If that is the case, we can then evaluate <span class="math notranslate nohighlight">\(a(\textbf{x}_j)\)</span> for each sample.</p>
+<p>The central limit theorem (CLT) ensures that if we consider the simple arithmetic mean of the samples as a random variable,</p>
+<div class="math notranslate nohighlight" id="equation-mean">
+<span class="eqno">(67)<a class="headerlink" href="#equation-mean" title="Permalink to this equation">#</a></span>\[
+A_M = \frac{1}{M} \sum_{j=1}^{M} a(\textbf{x}_j).
+\]</div>
+<p>It will be normally distributed with the same mean <span class="math notranslate nohighlight">\( \langle a \rangle_f \)</span> as the samples <span class="math notranslate nohighlight">\( \textbf{x}_j \)</span> and a variance</p>
+<div class="math notranslate nohighlight">
+\[
+\sigma^2_M = \frac{\sigma^2}{M}
+\]</div>
+<p>In other words, the CLT guarantees that the arithmetic mean of the samples converges to the ensemble average of <span class="math notranslate nohighlight">\(A\)</span> in the limit <span class="math notranslate nohighlight">\(M \to \infty\)</span>, because its variance from the mean decays like <span class="math notranslate nohighlight">\(M^{-1}\)</span>. Note that the CLT does not assume a specific form of the distribution <span class="math notranslate nohighlight">\(f(\textbf{x})\)</span>. This is very powerful, it means that even when our sampling algorithm (dynamic or not) provides samples from a nonuniform distribution, the arithmetic mean will still converge to the true expectation value. An important outcome is that we can use the simple arithmetic mean of the samples to calculate expectation values for the canonical ensemble, just like in the NVE ensemble, as long as we can generate samples from the desired distribution.</p>
+<p>Below we demonstrate the CLT for samples from an exponential distribution, which is far from Gaussian. The means of <span class="math notranslate nohighlight">\(N\)</span> samples are normally distributed around the true mean, with a width that decays as <span class="math notranslate nohighlight">\(N^{-1/2}\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Means of N samples from an exponential distribution (true mean 1), repeated many times</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">num_samples</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">]</span>
+<span class="n">num_experiments</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">true_mean</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">num_samples</span><span class="p">:</span>
+    <span class="n">means</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">num_experiments</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">means</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;N = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;N = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">: mean of the means = </span><span class="si">{</span><span class="n">means</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, std of the means = </span><span class="si">{</span><span class="n">means</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, expected 1/sqrt(N) = </span><span class="si">{</span><span class="mi">1</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">true_mean</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;True mean&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Sample mean&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Frequency&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N = 10: mean of the means = 0.9887, std of the means = 0.3204, expected 1/sqrt(N) = 0.3162
+N = 100: mean of the means = 1.0055, std of the means = 0.0986, expected 1/sqrt(N) = 0.1000
+N = 1000: mean of the means = 0.9990, std of the means = 0.0316, expected 1/sqrt(N) = 0.0316
+N = 10000: mean of the means = 0.9995, std of the means = 0.0096, expected 1/sqrt(N) = 0.0100
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x7240d882d550&gt;
+</pre></div>
+</div>
+<img alt="_images/9ecb60c3b3338b6156cbe509cb3fd314f045d7229b00c7785e28087a85659b2c.png" src="_images/9ecb60c3b3338b6156cbe509cb3fd314f045d7229b00c7785e28087a85659b2c.png" />
+</div>
+</div>
+<p>However, that is exactly where things get tricky! We know how to generate random samples only from relatively simple probability distributions (Gaussian, uniform, exponential, see others <a class="reference external" href="https://numpy.org/doc/1.16/reference/routines.random.html">here</a>).</p>
+<p>Importance sampling helps only as long as we can find a simple <span class="math notranslate nohighlight">\(h(\textbf x)\)</span> that resembles <span class="math notranslate nohighlight">\(f(\textbf x)\)</span>, which is hopeless for the Boltzmann distribution of <span class="math notranslate nohighlight">\(N\)</span> interacting atoms. The alternative is to generate the samples consecutively, and not all at once at random as we did above, in a process that is sure to converge to <span class="math notranslate nohighlight">\(f(\textbf x)\)</span>. This is <strong>Metropolis Monte Carlo</strong>, or <strong>Markov Chain Monte Carlo</strong>, which we discuss next.</p>
 </section>
 <section id="metropolis-monte-carlo-and-detailed-balance">
 <h2>Metropolis Monte Carlo and detailed balance<a class="headerlink" href="#metropolis-monte-carlo-and-detailed-balance" title="Permalink to this heading">#</a></h2>
@@ -1158,8 +1193,8 @@ How do we evaluate if our samples are correlated or not in practice? We start wi
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluation-of-high-dimensional-integrals">Evaluation of high-dimensional integrals</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uniform-random-sampling">Uniform random sampling</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-central-limit-theorem">The Central Limit Theorem</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importance-sampling">Importance Sampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-central-limit-theorem">The Central Limit Theorem</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metropolis-monte-carlo-and-detailed-balance">Metropolis Monte Carlo and detailed balance</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mc-moves-and-acceptance-ratio">MC moves and acceptance ratio</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demo-sampling-1d-arbitrary-distributions">Demo - sampling 1D arbitrary distributions</a></li>
