@@ -950,7 +950,7 @@ A(\textbf x | \textbf y) = \min \left[ 1, e^{-\beta \left( U(\textbf x) - U(\tex
 <span class="c1">#maximal step size</span>
 <span class="n">delta</span> <span class="o">=</span> <span class="mf">0.7</span>
 
-<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">()</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 
 <span class="c1">#initial position</span>
 <span class="n">xn</span> <span class="o">=</span> <span class="mi">1</span>
@@ -964,11 +964,11 @@ A(\textbf x | \textbf y) = \min \left[ 1, e^{-\beta \left( U(\textbf x) - U(\tex
 
 <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Nsteps</span><span class="p">):</span>
 
-    <span class="n">xnp1</span> <span class="o">=</span> <span class="n">xn</span> <span class="o">+</span> <span class="n">delta</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">low</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">xnp1</span> <span class="o">=</span> <span class="n">xn</span> <span class="o">+</span> <span class="n">delta</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">low</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
 
     <span class="n">ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">evalf</span><span class="p">(</span><span class="n">xnp1</span><span class="p">),</span><span class="n">evalf</span><span class="p">(</span><span class="n">xn</span><span class="p">))</span>
        
-    <span class="n">xsi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">()</span>
+    <span class="n">xsi</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">()</span>
     
     <span class="k">if</span> <span class="n">ratio</span> <span class="o">&lt;</span> <span class="n">xsi</span><span class="p">:</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">xn</span><span class="p">)</span>
@@ -990,11 +990,11 @@ A(\textbf x | \textbf y) = \min \left[ 1, e^{-\beta \left( U(\textbf x) - U(\tex
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>normalization:  0.9999999990129743
-Acceptance ratio:  0.53599
+Acceptance ratio:  0.53975
 </pre></div>
 </div>
-<img alt="_images/5e3b66d05eb4990550e474caa292849cb10703eaa4f30b3819b7946f43089fbf.png" src="_images/5e3b66d05eb4990550e474caa292849cb10703eaa4f30b3819b7946f43089fbf.png" />
-<img alt="_images/40658545eb5abdb9fbb43d79be0c2ffa86c0b2359bff859c74017d8a1431a4f1.png" src="_images/40658545eb5abdb9fbb43d79be0c2ffa86c0b2359bff859c74017d8a1431a4f1.png" />
+<img alt="_images/8b31d832e042e8d99e9675cbe61909ced10bbf2c885b575734779449493ecaba.png" src="_images/8b31d832e042e8d99e9675cbe61909ced10bbf2c885b575734779449493ecaba.png" />
+<img alt="_images/5bed84e57a8690174ba9ef9ce4bc6baeb8a602727a0983cfc44f5c6bf76a1d47.png" src="_images/5bed84e57a8690174ba9ef9ce4bc6baeb8a602727a0983cfc44f5c6bf76a1d47.png" />
 </div>
 </div>
 </section>
