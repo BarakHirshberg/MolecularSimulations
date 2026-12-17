@@ -939,7 +939,30 @@ r(\textbf x | \textbf y) = \frac{T(\textbf y | \textbf x) f(\textbf x)}{T(\textb
 <span class="eqno">(71)<a class="headerlink" href="#equation-acc-crit" title="Permalink to this equation">#</a></span>\[
 A(\textbf x | \textbf y) = \min \left[ 1,r(\textbf x | \textbf y) \right] .
 \]</div>
-<p>To see that it satisfies the condition, note that <span class="math notranslate nohighlight">\(r(\textbf y | \textbf x) = 1 / r(\textbf x | \textbf y)\)</span>. If <span class="math notranslate nohighlight">\(r(\textbf x | \textbf y) \ge 1\)</span>, then <span class="math notranslate nohighlight">\(A(\textbf x | \textbf y) = 1\)</span> and <span class="math notranslate nohighlight">\(A(\textbf y | \textbf x) = 1 / r(\textbf x | \textbf y)\)</span>, so <span class="math notranslate nohighlight">\(A(\textbf x | \textbf y) = r(\textbf x | \textbf y) A(\textbf y | \textbf x)\)</span>. If <span class="math notranslate nohighlight">\(r(\textbf x | \textbf y) &lt; 1\)</span>, the two roles are exchanged and the same equation holds.</p>
+<p>To see that it satisfies the condition, note that <span class="math notranslate nohighlight">\(r(\textbf y \vert \textbf x) = 1 / r(\textbf x \vert \textbf y)\)</span>, so for any pair of configurations one of the two cases below holds:</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Case 1: <span class="math notranslate nohighlight">\(r(\textbf x \vert \textbf y) \ge 1\)</span></p></th>
+<th class="head"><p>Case 2: <span class="math notranslate nohighlight">\(r(\textbf x \vert \textbf y) &lt; 1\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A(\textbf x \vert \textbf y) = \min \left[ 1, r(\textbf x \vert \textbf y) \right]\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(r(\textbf x \vert \textbf y)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(A(\textbf y \vert \textbf x) = \min \left[ 1, 1/r(\textbf x \vert \textbf y) \right]\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/r(\textbf x \vert \textbf y)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A(\textbf x \vert \textbf y) / A(\textbf y \vert \textbf x)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(r(\textbf x \vert \textbf y)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(r(\textbf x \vert \textbf y)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>In both cases, the ratio of the acceptance probabilities is <span class="math notranslate nohighlight">\(r(\textbf x \vert \textbf y)\)</span>, as required. In each case, the move in the favorable direction is always accepted, and the acceptance of the reverse move carries the ratio.</p>
 <p>Notice that <span class="math notranslate nohighlight">\(f\)</span> enters only through the ratio <span class="math notranslate nohighlight">\(f(\textbf x)/f(\textbf y)\)</span> in Equation <a class="reference internal" href="#equation-ratio">(70)</a>, so its normalization cancels. For the canonical ensemble, this means that we never need to compute the partition function <span class="math notranslate nohighlight">\(\mathcal Z\)</span>, the integral in the denominator of the expectation value. This is what makes Metropolis MC so powerful.</p>
 <p>Now all the ingredients for Metropolis MC are ready! Given that the system is at some configuration <span class="math notranslate nohighlight">\(\textbf{x}_k\)</span>, we define a probability <span class="math notranslate nohighlight">\(T(\textbf{x}_{k+1} | \textbf{x}_k)\)</span> and suggest a new trial configuration <span class="math notranslate nohighlight">\(\textbf{x}_{k+1}\)</span>. Next, based on <span class="math notranslate nohighlight">\(\textbf{x}_{k+1}\)</span> and <span class="math notranslate nohighlight">\(\textbf{x}_k\)</span>, and the probability we want to sample, <span class="math notranslate nohighlight">\(f\)</span>, we evaluate the ratio <span class="math notranslate nohighlight">\(r(\textbf{x}_{k+1} | \textbf{x}_k)\)</span> using Equation <a class="reference internal" href="#equation-ratio">(70)</a>. Finally, we accept or reject the move based on the criterion in Equation <a class="reference internal" href="#equation-acc-crit">(71)</a>. The final step is done in practice in the following way: If <span class="math notranslate nohighlight">\(r(\textbf{x}_{k+1} | \textbf{x}_k) \ge 1\)</span> the move is accepted. If it is smaller than 1, the step is accepted with probability <span class="math notranslate nohighlight">\(r(\textbf{x}_{k+1} | \textbf{x}_k)\)</span>, i.e., a random number <span class="math notranslate nohighlight">\(\xi\)</span> is sampled from a uniform distribution between <span class="math notranslate nohighlight">\([0,1]\)</span>. If <span class="math notranslate nohighlight">\(r(\textbf{x}_{k+1} | \textbf{x}_k) &gt; \xi\)</span>, the move is accepted. Otherwise, the move is rejected, and the current configuration is counted again as the next sample.</p>
 </section>
